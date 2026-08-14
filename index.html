@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎂 Cosas de Yonardis - Quiz de Cumpleaños</title>
+  <meta name="description" content="¿Cuánto conoces a Yonardis? Pon a prueba tus conocimientos en este quiz de cumpleaños.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Floating birthday decorations -->
+  <div class="birthday-decorations" id="decorations"></div>
+  
+  <!-- Confetti canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Landing / Welcome Screen -->
+  <section id="welcomeScreen" class="screen active">
+    <div class="welcome-card">
+      <div class="cake-emoji">🎂</div>
+      <h1 class="welcome-title">Cosas de <span class="highlight">Yonardis</span></h1>
+      <p class="welcome-subtitle">¿Cuánto realmente conoces a Yonardis?</p>
+      <p class="welcome-desc">20 preguntas que pondrán a prueba si de verdad lo conoces o solo eres un conocido más… 👀</p>
+      <div class="welcome-stats">
+        <div class="stat-item">
+          <span class="stat-number">20</span>
+          <span class="stat-label">Preguntas</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">🔥</span>
+          <span class="stat-label">Intensidad</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">🎉</span>
+          <span class="stat-label">Diversión</span>
+        </div>
+      </div>
+      <button class="btn-start" id="btnStart" onclick="startQuiz()">
+        <span>¡Empezar el Quiz!</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <p class="welcome-footer">🎈 ¡Feliz Cumpleaños Yonardis! 🎈</p>
+    </div>
+  </section>
+
+  <!-- Quiz Screen -->
+  <section id="quizScreen" class="screen">
+    <div class="quiz-container">
+      <!-- Progress bar -->
+      <div class="progress-wrapper">
+        <div class="progress-info">
+          <span id="questionCounter">Pregunta 1 de 20</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <!-- Question card -->
+      <div class="question-card" id="questionCard">
+        <div class="question-badge" id="questionBadge">Verdadero o Falso</div>
+        <h2 class="question-text" id="questionText"></h2>
+        <div class="options-container" id="optionsContainer"></div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="quiz-nav">
+        <button class="btn-nav btn-prev" id="btnPrev" onclick="prevQuestion()" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Anterior
+        </button>
+        <button class="btn-nav btn-next" id="btnNext" onclick="nextQuestion()">
+          Siguiente
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <button class="btn-nav btn-submit" id="btnSubmit" onclick="submitQuiz()" style="display:none;">
+          🎉 Ver Resultados
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results Screen -->
+  <section id="resultsScreen" class="screen">
+    <div class="results-card">
+      <div class="results-header">
+        <div class="results-emoji" id="resultsEmoji">🎂</div>
+        <h1 class="results-title" id="resultsTitle">¡Resultados!</h1>
+        <p class="results-subtitle" id="resultsSubtitle"></p>
+      </div>
+
+      <!-- Score circle -->
+      <div class="score-circle-wrapper">
+        <svg class="score-circle" viewBox="0 0 200 200">
+          <circle class="score-bg" cx="100" cy="100" r="85" />
+          <circle class="score-fill" id="scoreFill" cx="100" cy="100" r="85" />
+        </svg>
+        <div class="score-text">
+          <span class="score-number" id="scoreNumber">0</span>
+          <span class="score-percent">%</span>
+        </div>
+      </div>
+
+      <p class="score-detail" id="scoreDetail"></p>
+
+      <!-- Answers review -->
+      <div class="review-section">
+        <h3 class="review-title">📝 Revisión de Respuestas</h3>
+        <div class="review-list" id="reviewList"></div>
+      </div>
+
+      <div class="results-actions">
+        <button class="btn-retry" onclick="retryQuiz()">
+          🔄 Intentar de Nuevo
+        </button>
+        <button class="btn-share" onclick="shareResult()">
+          📤 Compartir Resultado
+        </button>
+      </div>
+
+      <p class="results-footer">🎈🎂 ¡Feliz Cumpleaños Yonardis! 🎂🎈</p>
+    </div>
+  </section>
+
+  <script src="quiz.js"></script>
+  <script src="effects.js"></script>
+</body>
+</html>
