@@ -325,28 +325,28 @@ function renderResults(correct, total, percentage) {
   let emoji, title, subtitle;
   if (percentage === 100) {
     emoji = '👑';
-    title = '¡Eres el/la BFF de Yonardis!';
-    subtitle = 'Lo sabes TODO. Yonardis no tiene secretos contigo. 💅✨';
+    title = '¡Eres ELITE! 🔥';
+    subtitle = 'Lo sabes TODO de Yonardis. Tú eres de los de confianza, reina. 💅✨';
   } else if (percentage >= 80) {
     emoji = '🔥';
-    title = '¡Casi perfecto!';
-    subtitle = 'Conoces a Yonardis bastante bien. Nivel: círculo íntimo. 💜';
+    title = '¡Estás TOP! 🤌🏽';
+    subtitle = 'Conoces a Yonardis casi al 100. Nível: círculo íntimo, nadie te quita tu puesto. 💜';
   } else if (percentage >= 60) {
     emoji = '😏';
-    title = '¡Nada mal!';
-    subtitle = 'Sabes lo suficiente pero te faltan algunos detalles picantes... 👀';
+    title = 'No está mal… 👀';
+    subtitle = 'Sabes bastante pero te faltan los detalles picantes. A seguir investigando… 🫣';
   } else if (percentage >= 40) {
-    emoji = '🤔';
-    title = 'Regular…';
-    subtitle = 'Necesitas pasar más tiempo con Yonardis para conocerlo mejor. 📱';
+    emoji = '🤨';
+    title = '¿Seguro que lo conoces? 🫠';
+    subtitle = 'Tú crees que lo conoces pero claramente NO. Ponte las pilas. 📱';
   } else if (percentage >= 20) {
     emoji = '😬';
-    title = '¿De verdad lo conoces?';
-    subtitle = 'Yonardis es un misterio para ti todavía… 🫣';
+    title = 'Qué vergüenza… 🙈';
+    subtitle = 'Yonardis es un completo misterio para ti. ¿De verdad son amigos? 🫣';
   } else {
     emoji = '💀';
-    title = '¿Quién eres tú?';
-    subtitle = 'Yonardis ni te conoce y tú tampoco a él. ¡Empieza de cero! 😭';
+    title = '¿Y tú quién eres? 🛑';
+    subtitle = 'Literalmente no sabes NADA. Yonardis ni sabe que existes. 😭';
   }
 
   resultsEmoji.textContent = emoji;
@@ -458,52 +458,7 @@ function retryQuiz() {
   showScreen(welcomeScreen);
 }
 
-// ===== SHARE =====
-function shareResult() {
-  let correct = 0;
-  quizData.forEach((q, i) => {
-    if (q.type === 'tf') {
-      if (userAnswers[i] === q.answer) correct++;
-    } else {
-      if (userAnswers[i] === q.answer) correct++;
-    }
-  });
-  const percentage = Math.round((correct / quizData.length) * 100);
 
-  const text = `🎂 Obtuve ${percentage}% en el Quiz "Cosas de Yonardis" 🎉\n¡${correct} de ${quizData.length} preguntas correctas!\n¿Cuánto lo conoces tú? 👀`;
-
-  if (navigator.share) {
-    navigator.share({
-      title: 'Cosas de Yonardis - Quiz de Cumpleaños',
-      text: text,
-      url: window.location.href,
-    }).catch(() => {
-      copyToClipboard(text);
-    });
-  } else {
-    copyToClipboard(text);
-  }
-}
-
-function copyToClipboard(text) {
-  navigator.clipboard.writeText(text + '\n' + window.location.href).then(() => {
-    showToast('¡Resultado copiado! 📋');
-  }).catch(() => {
-    showToast('No se pudo copiar 😢');
-  });
-}
-
-function showToast(message) {
-  let toast = document.querySelector('.toast');
-  if (!toast) {
-    toast = document.createElement('div');
-    toast.className = 'toast';
-    document.body.appendChild(toast);
-  }
-  toast.textContent = message;
-  toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 3000);
-}
 
 // ===== KEYBOARD NAVIGATION =====
 document.addEventListener('keydown', (e) => {
